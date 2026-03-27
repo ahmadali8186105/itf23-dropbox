@@ -1,0 +1,338 @@
+:root {
+    --primaryColor: #6366f1;
+    --primaryHover: #4f46e5;
+    --backgroundColor: #0f172a;
+    --cardBackground: rgba(30, 41, 59, 0.7);
+    --textColor: #f8fafc;
+    --textMuted: #94a3b8;
+    --accentColor: #22d3ee;
+    --errorColor: #ef4444;
+    --successColor: #10b981;
+    --dangerColor: #f43f5e;
+    --glassBorder: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--backgroundColor);
+    color: var(--textColor);
+    min-height: 100vh;
+}
+
+.backgroundGlow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.05), transparent 40%);
+    z-index: -1;
+}
+
+/* Login Screen */
+.container.small {
+    width: 90%;
+    max-width: 400px;
+    padding: 40px;
+    background: var(--cardBackground);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glassBorder);
+    border-radius: 24px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.loginButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    color: #374151;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.loginButton:hover {
+    background: #f9fafb;
+    transform: translateY(-2px);
+}
+
+.loginButton img {
+    width: 20px;
+    height: 20px;
+}
+
+.errorMessage {
+    color: var(--errorColor);
+    font-size: 0.875rem;
+    margin-top: 16px;
+}
+
+/* Dashboard Layout */
+.dashboardContainer {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glassBorder);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebarHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.sidebarHeader h2 {
+    font-size: 1.25rem;
+    color: var(--accentColor);
+}
+
+.textButton {
+    background: none;
+    border: none;
+    color: var(--textMuted);
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.textButton:hover {
+    color: white;
+}
+
+nav {
+    flex: 1;
+}
+
+.navItem {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    color: var(--textMuted);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.navItem:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.navItem.active {
+    background: var(--primaryColor);
+    color: white;
+}
+
+.sidebarFooter {
+    font-size: 0.75rem;
+    color: var(--textMuted);
+}
+
+.contentArea {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+}
+
+.headerActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.headerActions h3 {
+    font-size: 1.5rem;
+}
+
+.searchBar input {
+    width: 300px;
+    background: var(--cardBackground);
+    border: 1px solid var(--glassBorder);
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+}
+
+.filterBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.4);
+    padding: 16px 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.sortGroup label {
+    display: inline;
+    margin-right: 8px;
+}
+
+select {
+    background: #1e293b;
+    border: 1px solid var(--glassBorder);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.dangerButton {
+    background: var(--dangerColor);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+/* Table */
+.tableWrapper {
+    background: var(--cardBackground);
+    border: 1px solid var(--glassBorder);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px 24px;
+    text-align: left;
+    border-bottom: 1px solid var(--glassBorder);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--textMuted);
+}
+
+td {
+    font-size: 1rem;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.emptyState {
+    padding: 60px;
+    text-align: center;
+    color: var(--textMuted);
+}
+
+/* Settings */
+.settingsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.settingsCard {
+    background: var(--cardBackground);
+    border: 1px solid var(--glassBorder);
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.settingsCard h4 {
+    margin-bottom: 20px;
+    color: var(--accentColor);
+}
+
+.fieldGroup {
+    margin-bottom: 20px;
+}
+
+.fieldGroup label {
+    font-size: 0.875rem;
+    color: var(--textMuted);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.fieldGroup input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid var(--glassBorder);
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: white;
+}
+
+.fieldHint {
+    font-size: 0.75rem;
+    color: var(--textMuted);
+    margin-top: -12px;
+}
+
+.footerActions {
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#saveSettingsButton {
+    width: auto;
+    padding: 12px 24px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .dashboardContainer {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+    .sidebarHeader { margin-bottom: 16px; }
+    nav { display: flex; gap: 8px; margin-bottom: 16px; }
+    .navItem { margin-bottom: 0; padding: 8px 12px; font-size: 0.875rem; }
+    .contentArea { padding: 20px; }
+    .headerActions { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .searchBar input { width: 100%; }
+}

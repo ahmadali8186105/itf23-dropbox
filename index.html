@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">ITF23 DropBox</title>
+    <meta name="description" id="pageDescription" content="Share your thoughts anonymously">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <div class="backgroundGlow"></div>
+    
+    <div class="container">
+        <header>
+            <h1 id="headerTitle">ITF23 DropBox</h1>
+            <p id="headerDescription">Share your thoughts anonymously</p>
+        </header>
+
+        <main>
+            <div id="cooldownBanner" class="cooldownBanner hidden">
+                Next submission available in <span id="cooldownTimer">30</span>s
+            </div>
+
+            <form id="submissionForm">
+                <div class="fieldGroup">
+                    <label for="messageInput">Your Message</label>
+                    <textarea id="messageInput" placeholder="Write your thoughts here..." required></textarea>
+                </div>
+
+                <div class="fieldGroup small">
+                    <label for="pinInput">PIN (for grouping)</label>
+                    <input type="text" id="pinInput" placeholder="e.g. 1234" maxlength="10">
+                </div>
+
+                <div class="captchaContainer">
+                    <!-- Cloudflare Turnstile -->
+                    <div id="turnstileWidget" class="cf-turnstile" data-sitekey="0x4AAAAAACwwoieGrcqNujcb"></div>
+                </div>
+
+                <button type="submit" id="submitButton">Send Anonymously</button>
+            </form>
+
+            <div id="successMessage" class="successMessage hidden">
+                <div class="checkIcon">✓</div>
+                <p>Your message has been sent successfully!</p>
+                <button id="sendAnotherButton">Send Another</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with privacy in mind for ITF23</p>
+            <a href="admin.html" class="adminLink">Teacher Login</a>
+        </footer>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

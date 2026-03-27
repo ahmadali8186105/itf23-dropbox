@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ITF23 DropBox</title>
+    <link rel="stylesheet" href="adminStyles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="backgroundGlow"></div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container small">
+        <header>
+            <h1>Admin Access</h1>
+            <p>Please sign in with an authorized email</p>
+        </header>
+        <button id="googleLoginButton" class="loginButton">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/component/google_signin_buttons/google_favicon.31.png" alt="Google icon">
+            Sign in with Google
+        </button>
+        <div id="loginError" class="errorMessage hidden"></div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div id="dashboardContent" class="dashboardContainer hidden">
+        <aside class="sidebar">
+            <div class="sidebarHeader">
+                <h2>ITF23 Admin</h2>
+                <button id="logoutButton" class="textButton">Logout</button>
+            </div>
+            
+            <nav>
+                <button class="navItem active" data-tab="messagesTab">Messages</button>
+                <button class="navItem" data-tab="settingsTab">Settings</button>
+            </nav>
+
+            <div class="sidebarFooter">
+                <p id="adminEmailDisplay"></p>
+            </div>
+        </aside>
+
+        <main class="contentArea">
+            <!-- Messages Tab -->
+            <section id="messagesTab" class="tabContent">
+                <div class="headerActions">
+                    <h3>Submissions</h3>
+                    <div class="searchBar">
+                        <input type="text" id="searchInput" placeholder="Search messages or PINs...">
+                    </div>
+                </div>
+
+                <div class="filterBar">
+                    <div class="sortGroup">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="length">Length</option>
+                            <option value="pin">PIN</option>
+                        </select>
+                    </div>
+
+                    <div class="bulkActions">
+                        <button id="deleteSelectedButton" class="dangerButton hidden">Delete Selected (<span id="selectedCount">0</span>)</button>
+                    </div>
+                </div>
+
+                <div class="tableWrapper">
+                    <table id="messagesTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllCheckbox"></th>
+                                <th>Timestamp</th>
+                                <th>Message</th>
+                                <th>PIN</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesList">
+                            <!-- Messages will be injected here -->
+                        </tbody>
+                    </table>
+                    <div id="noMessages" class="emptyState hidden">
+                        No messages found.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settingsTab" class="tabContent hidden">
+                <div class="headerActions">
+                    <h3>Site Settings</h3>
+                </div>
+
+                <div class="settingsGrid">
+                    <div class="settingsCard">
+                        <h4>Application Text</h4>
+                        <div class="fieldGroup">
+                            <label for="siteTitleInput">Main Title</label>
+                            <input type="text" id="siteTitleInput" placeholder="ITF23 DropBox">
+                        </div>
+                        <div class="fieldGroup">
+                            <label for="siteDescriptionInput">Description</label>
+                            <input type="text" id="siteDescriptionInput" placeholder="Share your thoughts anonymously">
+                        </div>
+                    </div>
+
+                    <div class="settingsCard">
+                        <h4>Cooldown Configuration</h4>
+                        <div class="fieldGroup">
+                            <label for="cooldownInput">Cooldown Seconds</label>
+                            <input type="number" id="cooldownInput" min="0" placeholder="30">
+                        </div>
+                        <p class="fieldHint">Time users must wait between submissions.</p>
+                    </div>
+                </div>
+
+                <div class="footerActions">
+                    <button id="saveSettingsButton">Update Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script src="adminScript.js"></script>
+</body>
+</html>
